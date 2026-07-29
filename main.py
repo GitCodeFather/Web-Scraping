@@ -19,17 +19,15 @@ for article in articles:
             title = article.find('h2').text.strip()
             link = 'https://habr.com' + article.find('h2').find('a')['href']
             # --- код основного задания ---
-            # print(f'{date} - {title} - {link}')
+            print(f'{date} - {title} - {link}')
+
+            article_response = requests.get(link)
+            article_soup = BeautifulSoup(article_response.text, 'html.parser')
+            article_body = article_soup.find('div', class_='article-formatted-body')
+
+            filename = title.replace('/', '-').replace(':', '-') + '.txt'
+
+            with open(filename, 'w', encoding='utf-8') as file:
+                file.write(article_body.get_text('\n'))
+
             break
-    else:
-        continue
-
-    break
-
-
-article_response = requests.get(link)
-article_soup = BeautifulSoup(article_response.text, 'html.parser')
-article_body = article_soup.find('div', class_='article-formatted-body')
-
-with open('article.txt', 'w', encoding='utf-8') as file:
-    file.write(article_body.get_text('\n'))
